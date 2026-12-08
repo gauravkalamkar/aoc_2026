@@ -9,16 +9,16 @@
 #include <cstddef>
 
 
+const std::string data_file = "data.txt";
+const std::string sample_file = "sample.txt";
 constexpr size_t items = 3;
 
-int main()
+void logic(const std::string& file_path)
 {
-
-    std::ifstream file("data.txt");
-    // std::ifstream file("sample.txt");
+    std::ifstream file(file_path);
     if (!file.is_open()) {
-        std::cerr << "Error: Could not open file.\n";
-        return 1;
+        std::cerr << "Error: Could not open file " << file_path << ".\n";
+        return;
     }
 
     // Map to store each element and its frequency
@@ -52,7 +52,7 @@ int main()
     if (repeated.empty())
     {
         std::cout << "No valid numbers found.\n";
-        return 0;
+        return;
     }
 
     std::sort(repeated.begin(), repeated.end(),
@@ -90,6 +90,11 @@ int main()
     }
 
     std::cout << "Product of least frequent values: " << res << '\n';
+}
 
+int main()
+{
+    logic(data_file);
+    logic(sample_file);
     return 0;
 }
